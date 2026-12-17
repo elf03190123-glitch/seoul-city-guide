@@ -705,6 +705,15 @@ h1{font-family:var(--display);font-size:calc(clamp(26px,4.2vw,40px)*var(--fs));l
 .nhint{font-weight:500!important;color:var(--muted)!important;font-size:calc(11.5px*var(--fs))}
 .nhint:empty{display:none}
 .lede{color:var(--muted);margin:0;max-width:none}
+.where{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:10px;padding:10px 14px;max-width:760px;font-size:calc(14px*var(--fs))}
+.where .wtxt{color:var(--muted);min-width:0}
+.where .wtxt b{color:var(--ink)}
+.wpill{display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:var(--accent2);border:1px solid var(--accent2);color:#fff;border-radius:999px;padding:6px 14px;font:inherit;font-size:calc(13px*var(--fs));font-weight:700;text-decoration:none;cursor:pointer}
+.wpill.sec{background:transparent;color:var(--accent2)}
+.wpill:hover{filter:brightness(1.08)}
+.ocol.flash{outline:3px solid var(--accent2);outline-offset:6px;border-radius:8px;transition:outline-color .6s}
+#originBox{scroll-margin-top:72px}
+.geo{align-self:flex-start}
 .lede b{color:var(--ink)}
 .stats{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:calc(13px*var(--fs));color:var(--muted);font-variant-numeric:tabular-nums}
 .stats b{color:var(--ink)}
@@ -857,6 +866,7 @@ footer a{color:var(--accent)}
     <div class="welcome">
       <div class="wtx"><div class="eyebrow" data-t="greet"></div><h1 data-t="h1"></h1></div>
     </div>
+    <div class="where" id="where"><span class="wtxt" id="whereTxt"></span><a class="wpill" href="#originBox" id="whereBtn"></a></div>
   </header>
 
   <div class="tabsbar"><button type="button" class="tabarr l" id="tabL" aria-label="Scroll tabs left" hidden>‹</button><div class="tabs" id="catSeg" role="group"></div><button type="button" class="tabarr r" id="tabR" aria-label="Scroll tabs right" hidden>›</button></div>
@@ -889,8 +899,10 @@ footer a{color:var(--accent)}
       <div class="legend" id="legend"></div>
       <p class="hint" data-t="mapHint"></p>
     </div>
-    <div class="ocol">
+    <div class="ocol" id="originBox" tabindex="-1">
       <h2 data-t="originTitle"></h2>
+      <button type="button" class="btn geo" id="geoBtn" data-t="geoBtn"></button>
+      <p class="msg" id="geoMsg" hidden></p>
       <label class="lb" for="originSel" data-t="originSel"></label>
       <select id="originSel"></select>
       <label class="lb" for="coordIn" data-t="coordLbl"></label>
@@ -936,16 +948,16 @@ const T={
  en:{nApp:"NAVER Map ↗",tourLink:"Guide slides ↗",tourSpan:"From the 'Places to Visit in Seoul' guide · Seoul City Tour Bus (Downtown, Palaces & Namsan course) · 15 stops in route order · hop on, hop off, US$22, closed Mondays",prepTab:"Korea Travel Prep",prepT:"Korea Travel Prep",prepSub:"Before you fly",pvK:"PERSONAL TIME",pvT:"Places to Visit in Seoul",pvP:"A slide guide for your free time: first-visit tips, the Seoul City Tour Bus and sights near each of its 15 stops.",pvBtn:"Open the Seoul guide ↗",earrK:"REQUIRED",earrT:"Korea e-Arrival Card",earrP:"Since 1 January 2026, foreign visitors must submit Korea's electronic arrival card online within 3 days before arrival. U.S. citizens are exempt from K-ETA until 31 December 2026, but still need to submit the e-Arrival Card.",earrBtn:"Fill out the e-Arrival Card ↗",earrNote:"Official Korean government website (e-arrivalcard.go.kr). Have your passport and flight number ready; use the hotel address above for your stay.",nHint:"App in Korean? MY › Settings › Language › English",tipT:"Get NAVER Map",tipIos:"iPhone ↗",tipAnd:"Android ↗",greet:"Welcome to Seoul!",h1:"Things to do in Seoul",
   lede:"",
   cat:{"12":"Attractions","14":"Culture","39":"Food & Cafés","38":"Shopping","32":"Stays","28":"Leisure & Trails","T":"City Tour Bus Stops","H":"Hair Salons","N":"Nail Salons","D":"Dermatologists"},
-  extSpan:n=>`Searched and added by EJ · ${n} places in Myeong-dong · nearest to the hotel first`, byEJ:"Added by EJ", approx:"Pin location is approximate; Google Maps links use the street address.", noPin:"Not shown on the map yet; use the Google Maps link.",
+  extSpan:n=>`Searched and added by EJ · ${n} places in Myeong-dong · nearest to the starting point first`, byEJ:"Added by EJ", approx:"Pin location is approximate; Google Maps links use the street address.", noPin:"Not shown on the map yet; use the Google Maps link.",
   guC:"Jung-gu",guJ:"Jongno-gu",all:"All",vCat:"By category",vNear:"Nearest first",toMap:"Map ↓",
-  places:n=>`${n} places`, secSpan:(t,c,j,n)=>`${t} listed (Jung-gu ${c} · Jongno-gu ${j}) · showing ${n} · nearest to the hotel first`,
+  places:n=>`${n} places`, secSpan:(t,c,j,n)=>`${t} listed (Jung-gu ${c} · Jongno-gu ${j}) · showing ${n} · nearest to the starting point first`,
   nearHead:o=>`Nearest to ${o}`, none:"No places match these filters.",
   rank:n=>`#${n} by views`, origin:"Starting point", walk:m=>m<60?`~${Math.max(1,m)} min walk`:`~${Math.floor(m/60)} h ${m%60} min walk`,
   from:(o,w)=>`${w} from ${o}`, gmap:"Google Maps ↗", dir:"Directions ↗", dirMe:"Directions from my location ↗", detail:"Details (Korean) ↗", detailS:"Details ↗",
   mapTitle:"Map", pick:"Tap the map to set a point", pickOn:"Tap the map now (cancel)", fit:"Show all",
   pickHint:"Press the button, then tap anywhere on the map to make it your starting point.",
   mapHint:"The red dot is your starting point; the dashed rings are 500 m, 1 km and 2 km. Numbers mark the nearest places. Tap a pin for photos and Google Maps links. Walking times use straight-line distance × 1.3 at 4.5 km/h.",
-  originTitle:"Starting point", originSel:"Choose a starting point", coordLbl:"Use my location (coordinates)", apply:"Apply",
+  originTitle:"Starting point", originSel:"Or choose a place from this guide", whereDef:"Distances and walking times on each card are measured from a starting point. Set it to where you are.", whereSet:n=>`📍 Starting point: <b>${n}</b>`, whereBtn:"📍 Set your starting point ↓", whereChg:"Change ↓", geoBtn:"📍 Use my current location", geoWait:"Finding your location…", geoOk:"Done — distances are now from your current location.", geoFail:"Couldn't get your location. Allow location access in your browser, or choose a place below.", me:"My current location", coordLbl:"Use my location (coordinates)", apply:"Apply",
   coordHint:"In the Google Maps app, long-press your blue dot to see its coordinates, then paste them here. A full Google Maps link works too.",
   originMap:"Open starting point in Google Maps ↗", csv:"Download CSV for Google My Maps",
   csvHint:"Import the CSV into Google My Maps to see every place as a pin, together with your live location on your phone.",
@@ -966,16 +978,16 @@ const T={
  ko:{nApp:"네이버 지도 ↗",tourLink:"가이드 슬라이드 ↗",tourSpan:"'Places to Visit in Seoul' 가이드 기준 · 서울시티투어버스 도심·고궁·남산 코스 · 운행 순서대로 15개 정류소 · 자유 승하차, US$22, 월요일 휴무",prepTab:"한국 여행 준비",prepT:"한국 여행 준비",prepSub:"출발 전에 확인하세요",pvK:"개인 시간",pvT:"서울 가볼 만한 곳 (Places to Visit in Seoul)",pvP:"자유 시간용 슬라이드 가이드입니다. 첫 방문 팁, 서울 시티투어버스, 15개 정류소별 주변 명소를 담았습니다.",pvBtn:"서울 가이드 열기 ↗",earrK:"필수",earrT:"전자입국신고서 (e-Arrival Card)",earrP:"2026년 1월 1일부터 외국인 방문객은 입국 3일 전부터 온라인으로 전자입국신고서를 제출해야 합니다. 미국 국적자는 2026년 12월 31일까지 K-ETA가 면제되지만 전자입국신고서는 따로 제출해야 합니다.",earrBtn:"전자입국신고서 작성하기 ↗",earrNote:"대한민국 정부 공식 사이트(e-arrivalcard.go.kr)입니다. 여권과 항공편 번호를 준비하고, 숙소 주소는 위의 호텔 주소를 쓰면 됩니다.",nHint:"",tipT:"네이버 지도 받기",tipIos:"아이폰 ↗",tipAnd:"안드로이드 ↗",greet:"서울에 오신 것을 환영합니다!",h1:"서울에서 즐길 만한 곳",
   lede:"",
   cat:{"12":"관광지","14":"문화시설","39":"음식점·카페","38":"쇼핑","32":"숙박","28":"레포츠·걷기길","T":"시티투어버스 정류소","H":"헤어숍","N":"네일숍","D":"피부과(전문의)"},
-  extSpan:n=>`EJ가 직접 검색해 추가 · 명동 ${n}곳 · 호텔에서 가까운 순`, byEJ:"EJ 추천", approx:"지도 핀 위치는 근사치이며, 구글 지도 링크는 도로명 주소로 찾습니다.", noPin:"지도에는 아직 표시되지 않습니다. 구글 지도 링크를 이용하세요.",
+  extSpan:n=>`EJ가 직접 검색해 추가 · 명동 ${n}곳 · 기준 위치에서 가까운 순`, byEJ:"EJ 추천", approx:"지도 핀 위치는 근사치이며, 구글 지도 링크는 도로명 주소로 찾습니다.", noPin:"지도에는 아직 표시되지 않습니다. 구글 지도 링크를 이용하세요.",
   guC:"중구",guJ:"종로구",all:"전체",vCat:"카테고리별",vNear:"가까운 순",toMap:"지도 ↓",
-  places:n=>`${n}곳`, secSpan:(t,c,j,n)=>`등록 ${t}곳 (중구 ${c} · 종로 ${j}) 중 ${n}곳 · 호텔에서 가까운 순`,
+  places:n=>`${n}곳`, secSpan:(t,c,j,n)=>`등록 ${t}곳 (중구 ${c} · 종로 ${j}) 중 ${n}곳 · 기준 위치에서 가까운 순`,
   nearHead:o=>`${o}에서 가까운 순`, none:"조건에 맞는 장소가 없습니다.",
   rank:n=>`조회 ${n}위`, origin:"기준 위치", walk:m=>m<60?`도보 약 ${Math.max(1,m)}분`:`도보 약 ${Math.floor(m/60)}시간 ${m%60}분`,
   from:(o,w)=>`${o}에서 ${w}`, gmap:"구글 지도 ↗", dir:"길찾기 ↗", dirMe:"내 위치에서 길찾기 ↗", detail:"상세정보 ↗", detailS:"상세정보 ↗",
   mapTitle:"지도에서 보기", pick:"지도에서 기준 위치 찍기", pickOn:"지도를 탭하세요 (취소)", fit:"전체 보기",
   pickHint:"버튼을 누른 뒤 지도의 한 지점을 탭하면 그곳이 기준 위치가 됩니다.",
   mapHint:"빨간 점이 기준 위치이고, 점선 원은 500m·1km·2km 반경입니다. 번호는 가까운 순서입니다. 핀을 누르면 사진과 구글 지도 링크가 나옵니다. 도보 시간은 직선거리에 1.3배를 곱해 시속 4.5km로 어림한 값입니다.",
-  originTitle:"기준 위치", originSel:"출발점 선택", coordLbl:"내 위치 좌표로 보기", apply:"적용",
+  originTitle:"기준 위치", originSel:"또는 이 가이드의 장소 중에서 고르기", whereDef:"각 카드의 거리·도보 시간은 기준 위치에서 잰 값입니다. 지금 있는 곳으로 바꿔 보세요.", whereSet:n=>`📍 기준 위치: <b>${n}</b>`, whereBtn:"📍 내 위치로 설정하기 ↓", whereChg:"바꾸기 ↓", geoBtn:"📍 지금 내 위치 사용", geoWait:"위치를 찾는 중…", geoOk:"완료 — 이제 지금 내 위치에서 거리를 잽니다.", geoFail:"위치를 가져오지 못했습니다. 브라우저에서 위치 권한을 허용하거나 아래에서 장소를 고르세요.", me:"지금 내 위치", coordLbl:"내 위치 좌표로 보기", apply:"적용",
   coordHint:"구글 지도 앱에서 내 위치(파란 점)를 길게 누르면 좌표가 나옵니다. 복사해서 붙여 넣으세요. 구글 지도 링크를 통째로 붙여 넣어도 됩니다.",
   originMap:"기준 위치를 구글 지도에서 보기 ↗", csv:"구글 내 지도용 CSV 받기",
   csvHint:"CSV를 Google 내 지도(My Maps)에 가져오면 모든 장소가 핀으로 표시되고, 휴대폰에서는 내 위치와 함께 볼 수 있습니다.",
@@ -1006,7 +1018,7 @@ const ORDER=ROWS.map((_,i)=>i).sort((a,b)=>CATS.indexOf(ROWS[a][0])-CATS.indexOf
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
 const nm=i=>lang==="en"?ROWS[i][8]:ROWS[i][2], ph=i=>lang==="en"?ROWS[i][9]:ROWS[i][3], ad=i=>lang==="en"?ROWS[i][10]:ROWS[i][4];
 const guN=g=>g==="C"?t().guC:g==="Y"?(lang==="en"?"Yongsan-gu":"용산구"):g==="G"?(lang==="en"?"Gangnam-gu":"강남구"):t().guJ;
-function originName(){if(originKey==="hotel")return HOTEL[lang];if(originKey==="custom")return t().custom;if(originKey==="picked")return t().picked;return nm(+originKey)}
+function originName(){if(originKey==="hotel")return HOTEL[lang];if(originKey==="custom")return t().custom;if(originKey==="picked")return t().picked;if(originKey==="me")return t().me;return nm(+originKey)}
 function hav(a,b,c,d){const R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r;const h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 function hd(i){const r=ROWS[i];return r[6]==null?(r[13]||Infinity):hav(HOTEL.lat,HOTEL.lng,r[6],r[7])}
 function km(i){if(ROWS[i][6]==null)return (originKey==="hotel"&&ROWS[i][13])?ROWS[i][13]:Infinity;return hav(origin.lat,origin.lng,ROWS[i][6],ROWS[i][7])}
@@ -1027,7 +1039,7 @@ const detailLbl=i=>isTour(i)?t().tourLink:isExt(i)?t().nApp:lang==="ko"?t().deta
 function visible(i){const r=ROWS[i];return (cat==="all"||cat===r[0])&&(gu==="all"||gu===r[1]||(cat==="T"&&r[14]==="tour"))}
 
 /* 카드 */
-function card(i){const r=ROWS[i];const d=km(i);const here=d<0.005;const me=originKey==="custom"||originKey==="picked";
+function card(i){const r=ROWS[i];const d=km(i);const here=d<0.005;const me=originKey==="custom"||originKey==="picked"||originKey==="me";
   return `<article class="card${isExt(i)?" ext":""}" id="p${i}" style="--c:var(--c${r[0]})"><div class="ph"><img src="${IMGS[i]}" alt="${esc(nm(i))}" loading="lazy"><span class="dist">${here?t().origin:(r[6]==null&&isFinite(d)?"≈ ":"")+fmt(d)}</span></div>
     <div class="bd"><div class="top"><span class="gu">${guN(r[1])}</span><span class="cat">${t().cat[r[0]]}</span>${(isExt(i)||isTour(i))?"":`<span class="rank">${t().rank(RANK[i])}</span>`}</div>
     <h3>${esc(nm(i))}</h3>${isTour(i)?"":`<p>${esc(ph(i))}</p>`}<div class="addr">${isTour(i)?`<b>${lang==="en"?"Address:":"주소:"}</b> `:""}${esc(ad(i))}</div>
@@ -1062,7 +1074,7 @@ function jump(i){let el=document.getElementById("p"+i);
 const tileDir=()=>lang==="en"?"tiles_en":"tiles";let baseOv=null,tl16=null,tl17=null,curDir=null;
 function syncTiles(){if(!map)return;const d=tileDir();if(d===curDir)return;curDir=d;baseOv.setUrl(d+"/overview.jpg");tl16.setUrl(d+"/{z}/{x}/{y}.jpg");tl17.setUrl(d+"/{z}/{x}/{y}.jpg")}
 let map=null,pinLayer=null,ringLayer=null,markers={},picking=false,attr=null;
-function popHtml(i){const r=ROWS[i];const d=km(i);const here=d<0.005;const me=originKey==="custom"||originKey==="picked";
+function popHtml(i){const r=ROWS[i];const d=km(i);const here=d<0.005;const me=originKey==="custom"||originKey==="picked"||originKey==="me";
   return `<div class="pop"><img src="${IMGS[i]}" alt=""><h4>${esc(nm(i))}</h4>
   <div class="m"><span style="color:var(--c${r[0]});font-weight:700">${t().cat[r[0]]}</span> · ${guN(r[1])} · ${here?t().origin:fmt(d)+" · "+walk(d)}</div>
   <div class="links"><a href="${gmPlace(i)}" target="_blank" rel="noopener">${t().gmap}</a><a href="${here||me?gmDirMe(i):gmDir(i)}" target="_blank" rel="noopener">${t().dir}</a>${isExt(i)?"":`<a href="${nmapApp(i)}" target="_blank" rel="noopener">${t().nApp}</a>`}
@@ -1113,10 +1125,23 @@ const sel=document.getElementById("originSel");
 function fillSelect(){
   sel.innerHTML=`<option value="hotel">${esc(HOTEL[lang])} ${t().default}</option>`+
     CATS.map(k=>`<optgroup label="${t().cat[k]}">`+ORDER.filter(i=>ROWS[i][0]===k&&ROWS[i][6]!=null).map(i=>`<option value="${i}">${esc(nm(i))}</option>`).join("")+`</optgroup>`).join("")+
-    (originKey==="custom"||originKey==="picked"?`<option value="${originKey}">${esc(originName())} (${origin.lat.toFixed(4)}, ${origin.lng.toFixed(4)})</option>`:"");
+    (originKey==="custom"||originKey==="picked"||originKey==="me"?`<option value="${originKey}">${esc(originName())} (${origin.lat.toFixed(4)}, ${origin.lng.toFixed(4)})</option>`:"");
   sel.value=originKey}
 sel.addEventListener("change",()=>{const v=sel.value;if(v==="hotel")setOrigin("hotel",{lat:HOTEL.lat,lng:HOTEL.lng});else if(/^\d+$/.test(v))setOrigin(v,{lat:ROWS[+v][6],lng:ROWS[+v][7]})});
-function setOrigin(key,pos){originKey=key;origin=pos;document.getElementById("coordMsg").hidden=true;updateAll();centerOnOrigin()}
+function setOrigin(key,pos){originKey=key;origin=pos;document.getElementById("coordMsg").hidden=true;if(key!=="me")document.getElementById("geoMsg").hidden=true;updateAll();centerOnOrigin()}
+function renderWhere(){const def=originKey==="hotel";
+  document.getElementById("whereTxt").innerHTML=def?t().whereDef:t().whereSet(esc(originName()));
+  const b=document.getElementById("whereBtn");b.textContent=def?t().whereBtn:t().whereChg;b.classList.toggle("sec",!def)}
+document.getElementById("whereBtn").addEventListener("click",e=>{e.preventDefault();const box=document.getElementById("originBox");
+  box.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});
+  box.focus({preventScroll:true});box.classList.add("flash");setTimeout(()=>box.classList.remove("flash"),1600)});
+document.getElementById("geoBtn").addEventListener("click",()=>{const m=document.getElementById("geoMsg");
+  if(!navigator.geolocation){m.textContent=t().geoFail;m.hidden=false;return}
+  m.textContent=t().geoWait;m.hidden=false;
+  navigator.geolocation.getCurrentPosition(p=>{const lat=+p.coords.latitude.toFixed(6),lng=+p.coords.longitude.toFixed(6);
+    if(lat<33||lat>39||lng<124||lng>132){m.textContent=t().errKr.split(".")[0]+".";m.hidden=false;return}
+    setOrigin("me",{lat,lng});m.textContent=t().geoOk;m.hidden=false},
+    ()=>{m.textContent=t().geoFail;m.hidden=false},{enableHighAccuracy:true,timeout:12000,maximumAge:60000})});
 function applyCoord(){const v=document.getElementById("coordIn").value;const msg=document.getElementById("coordMsg");
   const m=v.match(/(-?\d{1,3}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);
   if(!m){msg.textContent=t().errFmt;msg.hidden=false;return}
@@ -1142,7 +1167,7 @@ function applyLang(){
   document.querySelectorAll("#fsz button").forEach((x,k)=>{x.textContent=lang==="en"?"A":"가";x.title=(lang==="en"?["Text size: normal","Text size: large","Text size: extra large"]:["글자 크기: 보통","글자 크기: 크게","글자 크기: 아주 크게"])[k]});
   document.getElementById("fsz").setAttribute("aria-label",lang==="en"?"Text size":"글자 크기");
   setPick(picking);fillSelect();syncSeg()}
-function updateAll(){document.getElementById("originMap").href="https://www.google.com/maps/search/?api=1&query="+enc(origin.lat+","+origin.lng)+HL();fillSelect();drawMap();near();render()}
+function updateAll(){renderWhere();document.getElementById("originMap").href="https://www.google.com/maps/search/?api=1&query="+enc(origin.lat+","+origin.lng)+HL();fillSelect();drawMap();near();render()}
 catSeg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;cat=b.dataset.cat;syncSeg();drawMap();near();render();
   if(cat==="T"&&map)map.fitBounds(L.latLngBounds(ROWS.filter(r=>r[14]==="tour").map(r=>[r[6],r[7]])).pad(0.08))});
 document.getElementById("guSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gu=b.dataset.gu;syncSeg();drawMap();near();render()});

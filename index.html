@@ -857,7 +857,6 @@ footer a{color:var(--accent)}
     <div class="welcome">
       <div class="wtx"><div class="eyebrow" data-t="greet"></div><h1 data-t="h1"></h1></div>
     </div>
-    <p class="lede" data-t="lede"></p>
   </header>
 
   <div class="tabsbar"><button type="button" class="tabarr l" id="tabL" aria-label="Scroll tabs left" hidden>‹</button><div class="tabs" id="catSeg" role="group"></div><button type="button" class="tabarr r" id="tabR" aria-label="Scroll tabs right" hidden>›</button></div>
@@ -935,7 +934,7 @@ const TOTAL={"12":[146,67],"14":[156,47],"39":[189,121],"38":[43,45],"32":[16,46
 const SRC='<a href="https://korean.visitkorea.or.kr/list/travelinfo.do?service=ms" target="_blank" rel="noopener">korean.visitkorea.or.kr</a>';
 const T={
  en:{nApp:"NAVER Map ↗",tourLink:"Guide slides ↗",tourSpan:"From the 'Places to Visit in Seoul' guide · Seoul City Tour Bus (Downtown, Palaces & Namsan course) · 15 stops in route order · hop on, hop off, US$22, closed Mondays",prepTab:"Korea Travel Prep",prepT:"Korea Travel Prep",prepSub:"Before you fly",pvK:"PERSONAL TIME",pvT:"Places to Visit in Seoul",pvP:"A slide guide for your free time: first-visit tips, the Seoul City Tour Bus and sights near each of its 15 stops.",pvBtn:"Open the Seoul guide ↗",earrK:"REQUIRED",earrT:"Korea e-Arrival Card",earrP:"Since 1 January 2026, foreign visitors must submit Korea's electronic arrival card online within 3 days before arrival. U.S. citizens are exempt from K-ETA until 31 December 2026, but still need to submit the e-Arrival Card.",earrBtn:"Fill out the e-Arrival Card ↗",earrNote:"Official Korean government website (e-arrivalcard.go.kr). Have your passport and flight number ready; use the hotel address above for your stay.",nHint:"App in Korean? MY › Settings › Language › English",tipT:"Get NAVER Map",tipIos:"iPhone ↗",tipAnd:"Android ↗",greet:"Welcome to Seoul!",h1:"Things to do in Seoul",
-  lede:"<b>Hotel: The Ambassador Seoul Pullman</b><br><b>Address: 287 Dongho-ro, Jung-gu, Seoul</b>",
+  lede:"",
   cat:{"12":"Attractions","14":"Culture","39":"Food & Cafés","38":"Shopping","32":"Stays","28":"Leisure & Trails","T":"City Tour Bus Stops","H":"Hair Salons","N":"Nail Salons","D":"Dermatologists"},
   extSpan:n=>`Searched and added by EJ · ${n} places in Myeong-dong · nearest to the hotel first`, byEJ:"Added by EJ", approx:"Pin location is approximate; Google Maps links use the street address.", noPin:"Not shown on the map yet; use the Google Maps link.",
   guC:"Jung-gu",guJ:"Jongno-gu",all:"All",vCat:"By category",vNear:"Nearest first",toMap:"Map ↓",
@@ -965,7 +964,7 @@ const T={
   kStep1:"If the buttons don't respond, open the ⋮ / ··· menu (top right on Android, bottom on iPhone) and choose 'Open in other browser' (iPhone: 'Open in Safari').",
   kStep2:"Or copy this link into Chrome:", kCopied:"Link copied. Paste it into Chrome's address bar.", kSel:"The link is selected. Long-press to copy."},
  ko:{nApp:"네이버 지도 ↗",tourLink:"가이드 슬라이드 ↗",tourSpan:"'Places to Visit in Seoul' 가이드 기준 · 서울시티투어버스 도심·고궁·남산 코스 · 운행 순서대로 15개 정류소 · 자유 승하차, US$22, 월요일 휴무",prepTab:"한국 여행 준비",prepT:"한국 여행 준비",prepSub:"출발 전에 확인하세요",pvK:"개인 시간",pvT:"서울 가볼 만한 곳 (Places to Visit in Seoul)",pvP:"자유 시간용 슬라이드 가이드입니다. 첫 방문 팁, 서울 시티투어버스, 15개 정류소별 주변 명소를 담았습니다.",pvBtn:"서울 가이드 열기 ↗",earrK:"필수",earrT:"전자입국신고서 (e-Arrival Card)",earrP:"2026년 1월 1일부터 외국인 방문객은 입국 3일 전부터 온라인으로 전자입국신고서를 제출해야 합니다. 미국 국적자는 2026년 12월 31일까지 K-ETA가 면제되지만 전자입국신고서는 따로 제출해야 합니다.",earrBtn:"전자입국신고서 작성하기 ↗",earrNote:"대한민국 정부 공식 사이트(e-arrivalcard.go.kr)입니다. 여권과 항공편 번호를 준비하고, 숙소 주소는 위의 호텔 주소를 쓰면 됩니다.",nHint:"",tipT:"네이버 지도 받기",tipIos:"아이폰 ↗",tipAnd:"안드로이드 ↗",greet:"서울에 오신 것을 환영합니다!",h1:"서울에서 즐길 만한 곳",
-  lede:"<b>호텔: 더 앰배서더 서울 풀만</b><br><b>주소: 서울 중구 동호로 287</b>",
+  lede:"",
   cat:{"12":"관광지","14":"문화시설","39":"음식점·카페","38":"쇼핑","32":"숙박","28":"레포츠·걷기길","T":"시티투어버스 정류소","H":"헤어숍","N":"네일숍","D":"피부과(전문의)"},
   extSpan:n=>`EJ가 직접 검색해 추가 · 명동 ${n}곳 · 호텔에서 가까운 순`, byEJ:"EJ 추천", approx:"지도 핀 위치는 근사치이며, 구글 지도 링크는 도로명 주소로 찾습니다.", noPin:"지도에는 아직 표시되지 않습니다. 구글 지도 링크를 이용하세요.",
   guC:"중구",guJ:"종로구",all:"전체",vCat:"카테고리별",vNear:"가까운 순",toMap:"지도 ↓",

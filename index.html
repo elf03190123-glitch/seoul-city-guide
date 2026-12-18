@@ -714,8 +714,8 @@ h1{font-family:var(--display);font-size:calc(clamp(26px,4.2vw,40px)*var(--fs));l
 .where.f1 .ws,.where.f2 .ws,.where.f2 .bs{display:inline}
 .where.f2 .bl{display:none}
 .where.f2 .wtxt{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.pvbar{border-left-color:var(--accent);color:var(--ink);text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s}
-.pvbar:hover{background:var(--chip);border-color:var(--accent)}
+.pvbar{border-left-color:var(--accent);color:var(--ink)}
+.pvbar .pvb:hover{filter:brightness(1.1)}
 .pvbar .prepk{color:var(--accent);margin:0}
 .pvbar .pvt{font-weight:700;font-size:calc(15px*var(--fs))}
 .pvbar .pvp{flex:1 0 auto;color:var(--muted)}
@@ -1068,7 +1068,7 @@ function card(i){const r=ROWS[i];const d=km(i);const here=d<0.005;const me=origi
       <a href="${detailUrl(i)}" target="_blank" rel="noopener">${detailLbl(i)}</a></div></div></article>`}
 const EARR="https://www.e-arrivalcard.go.kr/portal/apply/agreementPolicy.do?applyType=P&type=PC";
 function prepHtml(){return `<section class="prep">
-  <a class="pvbar fit" data-max="3" href="https://claude.ai/artifact/4q7NER7U1k2J3xR1P7S896#slide-317819a756e5" target="_blank" rel="noopener" title="${esc(t().pvP)}"><span class="prepk">${t().pvK}</span><span class="pvt"><span class="tl">${t().pvT}</span><span class="ts">${t().pvTS}</span></span><span class="pvp">${t().pvPS}</span><span class="btn pvb"><span class="bl">${t().pvBtn}</span><span class="bs">${t().pvBtnS}</span></span></a></section>`}
+  <div class="pvbar fit" data-max="3" title="${esc(t().pvP)}"><span class="prepk">${t().pvK}</span><span class="pvt"><span class="tl">${t().pvT}</span><span class="ts">${t().pvTS}</span></span><span class="pvp">${t().pvPS}</span><a class="btn pvb" href="https://claude.ai/artifact/4q7NER7U1k2J3xR1P7S896#slide-317819a756e5" target="_blank" rel="noopener"><span class="bl">${t().pvBtn}</span><span class="bs">${t().pvBtnS}</span></a></div></section>`}
 function fitBar(el){const max=+el.dataset.max||2;for(let i=0;i<=max;i++)el.classList.remove("f"+i);let lv=0;el.classList.add("f0");
   while(lv<max&&el.scrollWidth>el.clientWidth+1){el.classList.remove("f"+lv);lv++;el.classList.add("f"+lv)}}
 function fitAll(){document.querySelectorAll(".fit").forEach(fitBar)}

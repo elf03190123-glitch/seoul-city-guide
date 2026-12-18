@@ -708,6 +708,7 @@ h1{font-family:var(--display);font-size:calc(clamp(26px,4.2vw,40px)*var(--fs));l
 .where,.pvbar{display:flex;align-items:center;flex-wrap:nowrap;gap:12px;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:10px;padding:8px 8px 8px 14px;min-height:46px;box-sizing:border-box;overflow:hidden;white-space:nowrap;font-size:calc(14px*var(--fs))}
 .where>*,.pvbar>*{flex:none}
 .where .wtxt{flex:1 0 auto}
+#where{margin-bottom:-18px}
 .where .ws,.where .bs{display:none}
 .where.f1 .wl,.where.f2 .wl{display:none}
 .where.f1 .ws,.where.f2 .ws,.where.f2 .bs{display:inline}
@@ -883,7 +884,6 @@ footer a{color:var(--accent)}
     <div class="welcome">
       <div class="wtx"><div class="eyebrow" data-t="greet"></div><h1 data-t="h1"></h1></div>
     </div>
-    <div class="where fit" data-max="2" id="where"><span class="wtxt" id="whereTxt"></span><a class="wpill" href="#originBox" id="whereBtn"></a></div>
   </header>
 
   <div class="tabsbar"><button type="button" class="tabarr l" id="tabL" aria-label="Scroll tabs left" hidden>‹</button><div class="tabs" id="catSeg" role="group"></div><button type="button" class="tabarr r" id="tabR" aria-label="Scroll tabs right" hidden>›</button></div>
@@ -902,6 +902,7 @@ footer a{color:var(--accent)}
     </div>
   </div>
 
+  <div class="where fit" data-max="2" id="where"><span class="wtxt" id="whereTxt"></span><a class="wpill" href="#originBox" id="whereBtn"></a></div>
   <main id="list" style="display:flex;flex-direction:column;gap:40px"></main>
 
   <div class="panel" id="mapPanel">

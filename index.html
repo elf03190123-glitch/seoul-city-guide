@@ -1041,10 +1041,10 @@ const T={
   kStep2:"또는 링크를 복사해 크롬 주소창에 붙여 넣으세요:", kCopied:"링크를 복사했습니다. 크롬 주소창에 붙여 넣으세요.", kSel:"위 링크를 선택해 두었습니다. 길게 눌러 복사하세요."}
 };
 let FS=1; try{const f=+localStorage.getItem("guideFs");if([1,1.2,1.4].includes(f))FS=f}catch(e){}
-/* 언어: EN · ES · 한국어 · 日本語 · 中文 — 처음 방문은 영어, ?lang= 또는 마지막으로 고른 언어 */
+/* 언어: EN · ES · 한국어 · 日本語 · 中文 — 링크를 열 때마다 영어로 시작(2026-12-18 EJ). 주소에 ?lang= 이 있을 때만 그 언어 */
 if(typeof T_EXTRA!=="undefined")for(const L in T_EXTRA){const x=T_EXTRA[L];x.src1=x.src1.replace("%SRC%",SRC);T[L]=Object.assign({},T.en,x)}
 const LANGS=["en","es","ko","ja","zh"].filter(l=>T[l]);
-let lang="en"; try{const s=localStorage.getItem("guideLang");if(LANGS.includes(s))lang=s}catch(e){}
+let lang="en";
 try{const q=new URLSearchParams(location.search).get("lang");if(LANGS.includes(q))lang=q}catch(e){}
 const t=()=>T[lang];
 let cat="all", gu="all", view="cat", originKey="hotel", origin={lat:HOTEL.lat,lng:HOTEL.lng};
@@ -1219,7 +1219,7 @@ catSeg.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)ret
   if(cat==="T"&&map)map.fitBounds(L.latLngBounds(ROWS.filter(r=>r[14]==="tour").map(r=>[r[6],r[7]])).pad(0.08))});
 document.getElementById("guSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;gu=b.dataset.gu;syncSeg();drawMap();near();render()});
 document.getElementById("viewSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;view=b.dataset.view;syncSeg();render()});
-document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.lang;try{localStorage.setItem("guideLang",lang)}catch(err){}applyLang();updateAll()});
+document.querySelector(".lang").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lang=b.dataset.lang;applyLang();updateAll()});
 
 /* 상단 메뉴 '지도' 탭 (2026-12-18 EJ): 카테고리 탭처럼 목록 자리에 지도 페이지(지도·기준 위치·가까운 곳)를 띄움.
    같은 #mapPanel을 위(#mapSlot)로 옮겨 쓰고, 다른 탭을 누르면 원래 자리(하단)로 돌려놓음 */

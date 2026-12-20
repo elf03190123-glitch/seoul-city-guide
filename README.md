@@ -1,6 +1,6 @@
 # Welcome to Seoul! — Seoul City Guide
 
-Things to do in Seoul (Jung-gu & Jongno-gu, Gangnam·Seocho and Seongdong/Seongsu), with a map and walking directions from a starting point you choose. English / Español / 한국어 / 日本語 / 中文 (add `?lang=es`, `ko`, `ja` or `zh` to the link to open in that language).
+Things to do in Seoul (Jung-gu & Jongno-gu, Yongsan/Itaewon, Mapo/Hongdae, Seongbuk, Seongdong/Seongsu and Gangnam·Seocho), with a map and walking directions from a starting point you choose. English / Español / 한국어 / 日本語 / 中文 (add `?lang=es`, `ko`, `ja` or `zh` to the link to open in that language).
 
 Live page: https://elf03190123-glitch.github.io/seoul-city-guide/
 
